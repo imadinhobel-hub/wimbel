@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wimbel — Sites web, automatisation et infrastructure IA pour les entreprises</title>
+  <meta name="description" content="Wimbel conçoit des sites web sur mesure, automatise vos processus métier et déploie une infrastructure d'IA privée, propre à votre entreprise." />
+  <meta name="theme-color" content="#0A1F4F" />
+  <meta property="og:title" content="Wimbel — Sites web, automatisation et IA privée" />
+  <meta property="og:description" content="Sites web, automatisation des processus et infrastructure d'IA propre à votre entreprise." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/favicon-vert.png" />
+  <link rel="apple-touch-icon" href="assets/favicon-vert.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wimbel","description":"Création de sites web, automatisation des processus et infrastructure d'IA privée pour les entreprises.","areaServed":"FR","serviceType":["Création de site web","Automatisation des processus","Infrastructure IA privée","Hébergement et maintenance"]}</script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- ============ 1. BARRE DU HAUT (disparaît au scroll) ============ -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>Sites web · Automatisation · IA privée — basés en France</span>
+      <nav class="topbar__links" aria-label="Liens rapides">
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Nous contacter</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ============ 1. MENU BLANC (reste collé) ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="Wimbel — accueil">
+        <img src="assets/logo-mark-vert.png" alt="" width="62" height="34" />
+        <span class="wordmark">wimbel</span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul class="menu__list">
+          <li class="menu__item has-mega">
+            <button class="menu__link" type="button" aria-expanded="false" aria-controls="mega-expertises">
+              <span class="menu__label">Expertises
+                <svg class="menu__chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg>
+              </span>
+              <small>Nos 4 savoir-faire</small>
+            </button>
+            <div class="mega" id="mega-expertises">
+              <div class="mega__grid">
+                <a class="mega-card" href="#sites-web">
+                  <span class="mega-card__img"><img src="assets/media/service-sites.jpg" alt="" width="400" height="250" loading="lazy" /></span>
+                  <strong>Sites web clés en main</strong>
+                  <span>Un site sur mesure pour présenter votre activité et vendre en ligne.</span>
+                  <em>En savoir plus <span aria-hidden="true">→</span></em>
+                </a>
+                <a class="mega-card" href="#automatisation">
+                  <span class="mega-card__img"><img src="assets/media/mosaic-flux.jpg" alt="" width="400" height="250" loading="lazy" /></span>
+                  <strong>Automatisation des process</strong>
+                  <span>Vos logiciels connectés, vos contrôles et rapports produits seuls.</span>
+                  <em>En savoir plus <span aria-hidden="true">→</span></em>
+                </a>
+                <a class="mega-card" href="#ia">
+                  <span class="mega-card__img"><img src="assets/media/mosaic-ia.jpg" alt="" width="400" height="250" loading="lazy" /></span>
+                  <strong>Infrastructure IA privée</strong>
+                  <span>Votre propre IA, sur vos serveurs, connectée à vos données.</span>
+                  <em>En savoir plus <span aria-hidden="true">→</span></em>
+                </a>
+                <a class="mega-card" href="#maintenance">
+                  <span class="mega-card__img"><img src="assets/media/mosaic-infra.jpg" alt="" width="400" height="250" loading="lazy" /></span>
+                  <strong>Hébergement &amp; maintenance</strong>
+                  <span>Sécurité, mises à jour et évolutions, dans la durée.</span>
+                  <em>En savoir plus <span aria-hidden="true">→</span></em>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="#savoir-faire">
+              <span class="menu__label">Réalisations</span>
+              <small>Ce que nous livrons</small>
+            </a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="#approche">
+              <span class="menu__label">Méthode</span>
+              <small>Comment nous travaillons</small>
+            </a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="#faq">
+              <span class="menu__label">FAQ</span>
+              <small>Questions fréquentes</small>
+            </a>
+          </li>
+        </ul>
+        <a href="#contact" class="btn btn--blue menu__cta">Démarrer un projet</a>
+      </nav>
+
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="menu-backdrop" id="menuBackdrop" hidden></div>
+
+  <main id="contenu">
+
+    <!-- ============ 2. HÉROS VIDÉO : titres qui se dissolvent ============ -->
+    <section class="hero" id="top">
+      <div class="hero__media" aria-hidden="true">
+        <video class="hero__video" muted loop playsinline preload="none" poster="assets/media/hero-poster.jpg" data-src="assets/media/hero.mp4"></video>
+        <div class="hero__veil"></div>
+      </div>
+
+      <div class="hero__content">
+        <h1 class="hero__titles">
+          <span class="hero__title">Des sites qui vous ressemblent.</span>
+          <span class="hero__title">Des process qui tournent seuls.</span>
+          <span class="hero__title">Une IA qui vous appartient.</span>
+        </h1>
+        <div class="hero__end">
+          <div class="hero__brand">
+            <img src="assets/logo-mark-blanc-vert.png" alt="" width="110" height="60" />
+            <span class="wordmark">wimbel</span>
+          </div>
+          <p class="hero__tagline">Sites web, automatisation et infrastructure IA privée pour les entreprises. Un seul interlocuteur, de la conception à la maintenance.</p>
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--white">Démarrer un projet <span aria-hidden="true">→</span></a>
+            <a href="#expertises" class="btn btn--ghost">Découvrir nos expertises</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3 + 4. RIDEAU BLANC + CARTES SERVICES ============ -->
+    <section class="section expertises" id="expertises">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="title"><span>Nos</span> Expertises</h2>
+          <p class="lead">Quatre savoir-faire complémentaires, conçus pour votre entreprise et capables d'évoluer avec elle.</p>
+        </header>
+
+        <div class="svc-grid">
+          <a class="svc-card" href="#sites-web">
+            <img class="svc-card__img" src="assets/media/service-sites.jpg" alt="" width="900" height="1200" loading="lazy" />
+            <span class="svc-card__body">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" /><path d="M3 8h18M8 21h8M12 18v3" /></svg>
+              <strong class="svc-card__title">Sites web clés en main</strong>
+              <span class="svc-card__text">Design sur mesure, e-commerce, référencement et affichage parfait sur mobile.</span>
+              <span class="svc-card__link">Découvrir <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+          <a class="svc-card" href="#automatisation">
+            <img class="svc-card__img" src="assets/media/service-automatisation.jpg" alt="" width="900" height="1200" loading="lazy" />
+            <span class="svc-card__body">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" /></svg>
+              <strong class="svc-card__title">Automatisation des process</strong>
+              <span class="svc-card__text">Logiciels connectés, fichiers traités, contrôles et rapports produits automatiquement.</span>
+              <span class="svc-card__link">Découvrir <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+          <a class="svc-card" href="#ia">
+            <img class="svc-card__img" src="assets/media/service-ia.jpg" alt="" width="900" height="1200" loading="lazy" />
+            <span class="svc-card__body">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" /><rect x="4" y="14" width="16" height="6" /><path d="M8 7h.01M8 17h.01" /></svg>
+              <strong class="svc-card__title">Infrastructure IA privée</strong>
+              <span class="svc-card__text">Votre propre IA, sur vos serveurs ou en cloud privé, connectée à vos données.</span>
+              <span class="svc-card__link">Découvrir <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+          <a class="svc-card" href="#maintenance">
+            <img class="svc-card__img" src="assets/media/service-maintenance.jpg" alt="" width="900" height="1200" loading="lazy" />
+            <span class="svc-card__body">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+              <strong class="svc-card__title">Hébergement &amp; maintenance</strong>
+              <span class="svc-card__text">Hébergement, sécurité, mises à jour et évolutions de vos outils dans la durée.</span>
+              <span class="svc-card__link">Découvrir <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. TRAIT DE SÉPARATION ============ -->
+    <div class="container sep" aria-hidden="true"><span class="sep__line"></span></div>
+
+    <!-- ============ 6. TEXTE LONG + ENCART COLLANT ============ -->
+    <section class="section approche" id="approche">
+      <div class="container approche__grid">
+        <article class="prose">
+          <h2 class="title title--md"><span>Notre</span> Approche</h2>
+          <p class="dropcap">Nous concevons des sites web sur mesure, automatisons vos processus métier et déployons une infrastructure d'intelligence artificielle qui appartient à votre entreprise. Un seul interlocuteur vous accompagne de la première maquette à la maintenance : vous savez à chaque étape où en est votre projet, ce qui a été fait et ce qui reste à faire.</p>
+
+          <h3 id="sites-web">Sites web clés en main</h3>
+          <p>Votre savoir-faire mérite un site à sa hauteur. De la première maquette à la mise en ligne, nous construisons une présence professionnelle, rapide et pensée pour vos clients : design fidèle à votre identité, référencement technique, contenu structuré, boutique en ligne si besoin, et un affichage soigné sur tous les écrans.</p>
+
+          <h3 id="automatisation">Automatisation des process</h3>
+          <p>Vos process tournent seuls, vos équipes se concentrent sur l'essentiel. Nous connectons vos sources de données — e-mails, fichiers Excel et CSV, logiciels métier, formulaires — automatisons les traitements répétitifs et livrons le résultat là où vous en avez besoin, sans ressaisie : contrôle de facturation, consolidation multi-fichiers, synchronisation CRM et comptabilité, relances clients, rapports hebdomadaires, extraction de données PDF.</p>
+
+          <h3 id="ia">Infrastructure IA privée</h3>
+          <p>Nous concevons et déployons une infrastructure d'intelligence artificielle propre à votre entreprise : vos modèles, vos serveurs, vos données. Hébergée chez vous ou dans un cloud privé souverain, reposant sur des modèles open source que vous maîtrisez, elle rend vos documents, procédures et outils internes interrogeables en langage naturel — avec authentification, droits par service, journal d'activité et coûts prévisibles.</p>
+
+          <h3 id="maintenance">Hébergement &amp; maintenance</h3>
+          <p>Votre site et vos contenus vous appartiennent. Nous assurons l'hébergement, la sécurité, les mises à jour et les évolutions selon des modalités définies avec vous, pour que vos outils restent fiables et performants dans la durée.</p>
+
+          <h3 id="methode">Notre méthode, en quatre temps</h3>
+          <ol class="steps">
+            <li><b>01 — Comprendre.</b> Analyse de votre activité, de vos objectifs et de vos contraintes.</li>
+            <li><b>02 — Concevoir.</b> Maquettes et choix techniques, validés avec vous avant le développement.</li>
+            <li><b>03 — Développer.</b> Code soigné, vérifications et points d'avancement réguliers.</li>
+            <li><b>04 — Déployer &amp; suivre.</b> Mise en ligne, prise en main, maintenance et évolutions dans la durée.</li>
+          </ol>
+        </article>
+
+        <aside class="contact-card" aria-label="Nous contacter">
+          <h3>Un projet&nbsp;? Parlons-en.</h3>
+          <p>Décrivez-nous votre besoin, même si votre idée n'est pas encore précise.</p>
+          <ul>
+            <li>Premier échange sans engagement</li>
+            <li>Proposition claire et détaillée</li>
+            <li>Un interlocuteur unique</li>
+          </ul>
+          <a href="#contact" class="btn btn--white btn--block">Nous écrire <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 7. BANDEAUX À FOND FIXE ============ -->
+    <section class="band band--blue" id="projet">
+      <div class="container band__inner">
+        <div>
+          <h2 class="band__title">Votre projet commence ici</h2>
+          <p>Site, automatisation ou IA privée : un premier échange suffit pour définir le bon périmètre et les prochaines étapes.</p>
+        </div>
+        <a href="#contact" class="btn btn--white">Démarrer un projet <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="band band--teal" aria-labelledby="chiffres-titre">
+      <div class="container">
+        <h2 class="visually-hidden" id="chiffres-titre">Wimbel en chiffres</h2>
+        <ul class="stats">
+          <li>
+            <svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></svg>
+            <strong>4</strong><span>expertises complémentaires</span>
+          </li>
+          <li>
+            <svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></svg>
+            <strong>1</strong><span>interlocuteur unique</span>
+          </li>
+          <li>
+            <svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l-8-8 3-3 5 5 8-8" /></svg>
+            <strong>100&nbsp;%</strong><span>sur mesure</span>
+          </li>
+          <li>
+            <svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+            <strong>0</strong><span>donnée confiée à une IA publique</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 8. MOSAÏQUE QUI SE RASSEMBLE ============ -->
+    <section class="section mosaic-section" id="savoir-faire">
+      <div class="container mosaic-sticky">
+        <div class="mosaic">
+          <div class="mosaic__col">
+            <figure class="tile tile--white" data-mosaic="l1">
+              <img src="assets/sites/midrara-accueil.jpg" alt="Page d'accueil du site Midrara" width="1600" height="737" loading="lazy" />
+            </figure>
+            <figure class="tile tile--teal" data-mosaic="l2">
+              <img src="assets/media/realisation-chat-ia.jpg" alt="Assistant IA interne répondant à partir des documents de l'entreprise" width="1200" height="900" loading="lazy" />
+            </figure>
+            <figure class="tile tile--navy" data-mosaic="l3">
+              <img src="assets/sites/archi-accueil.jpg" alt="Page d'accueil d'un portfolio d'architecte" width="1885" height="800" loading="lazy" />
+            </figure>
+          </div>
+
+          <div class="mosaic__center" data-mosaic="c">
+            <img src="assets/media/realisation-dashboard.jpg" alt="Tableau de bord de données consolidées automatiquement" width="1200" height="1500" loading="lazy" />
+            <div class="mosaic__title">
+              <h2 class="title title--light"><span>Nos</span> Réalisations</h2>
+              <p>Sites, tableaux de bord et IA privée : ce que nous livrons à nos clients.</p>
+            </div>
+          </div>
+
+          <div class="mosaic__col">
+            <figure class="tile tile--teal" data-mosaic="r1">
+              <img src="assets/sites/midrara-produit.jpg" alt="Fiche produit du site Midrara" width="1600" height="738" loading="lazy" />
+            </figure>
+            <figure class="tile tile--navy" data-mosaic="r2">
+              <img src="assets/sites/caseman-accueil.jpg" alt="Page d'accueil du site Caseman" width="1600" height="739" loading="lazy" />
+            </figure>
+            <figure class="tile tile--white" data-mosaic="r3">
+              <img src="assets/sites/archi-projets.jpg" alt="Galerie de projets d'un portfolio d'architecte" width="1851" height="636" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container sep" aria-hidden="true"><span class="sep__line"></span></div>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq alt" id="faq">
+      <div class="container faq__grid">
+        <header>
+          <h2 class="title title--md"><span>Questions</span> Fréquentes</h2>
+          <p class="lead">Une autre question&nbsp;? <a href="#contact" class="link">Écrivez-nous</a>.</p>
+        </header>
+        <div class="faq__list">
+          <details class="faq__item"><summary>Combien de temps faut-il pour créer un site&nbsp;?</summary><p>Le délai dépend du périmètre et des contenus à préparer. Nous définissons un planning avec vous avant le démarrage.</p></details>
+          <details class="faq__item"><summary>Qui est propriétaire du site et de l'hébergement&nbsp;?</summary><p>Votre site et vos contenus vous appartiennent. Les modalités d'hébergement et les coûts sont précisés dans la proposition de projet.</p></details>
+          <details class="faq__item"><summary>Quels processus peut-on automatiser&nbsp;?</summary><p>Transferts de données entre logiciels, consolidation de fichiers, contrôles de cohérence, rapports, relances ou extraction de données. Nous étudions vos habitudes pour identifier les tâches qui peuvent être simplifiées.</p></details>
+          <details class="faq__item"><summary>Qu'est-ce qu'une infrastructure IA privée&nbsp;?</summary><p>C'est une IA qui tourne sur des serveurs que vous contrôlez (sur site ou dans un cloud privé), avec des modèles open source et vos propres données. Vos informations ne transitent pas par des services d'IA publics.</p></details>
+          <details class="faq__item"><summary>Faut-il déjà avoir des serveurs pour déployer une IA privée&nbsp;?</summary><p>Non. Nous vous conseillons sur le dimensionnement et le choix entre serveurs sur site ou cloud privé, selon vos usages, votre budget et vos exigences de confidentialité.</p></details>
+          <details class="faq__item"><summary>Proposez-vous un suivi après la livraison&nbsp;?</summary><p>Oui. Les modalités de maintenance, de mises à jour et d'évolutions sont définies selon votre projet.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container contact__grid">
+        <div>
+          <h2 class="title title--md"><span>Un</span> Projet&nbsp;?</h2>
+          <p class="lead">Décrivez-nous votre besoin, même si votre idée n'est pas encore précise. Nous revenons vers vous pour échanger sur les prochaines étapes.</p>
+          <p class="contact__direct">Vous préférez l'e-mail&nbsp;? Écrivez-nous directement à <a href="mailto:wimbel.contact@gmail.com" class="link">wimbel.contact@gmail.com</a></p>
+        </div>
+        <form class="form" id="contactForm" action="https://formsubmit.co/wimbel.contact@gmail.com" method="POST" novalidate>
+          <!-- Envoi via FormSubmit (gratuit, sans serveur) : https://formsubmit.co -->
+          <input type="hidden" name="_subject" value="Nouvelle demande depuis le site Wimbel" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form__row">
+            <label class="field"><span>Nom *</span><input type="text" name="name" required autocomplete="name" /></label>
+            <label class="field"><span>Entreprise</span><input type="text" name="company" autocomplete="organization" /></label>
+          </div>
+          <label class="field"><span>Email professionnel *</span><input type="email" name="email" required autocomplete="email" /></label>
+          <fieldset class="chips">
+            <legend>Votre besoin</legend>
+            <label class="chip"><input type="checkbox" name="need" value="Site web" /><span>Site web</span></label>
+            <label class="chip"><input type="checkbox" name="need" value="Automatisation" /><span>Automatisation</span></label>
+            <label class="chip"><input type="checkbox" name="need" value="IA privée" /><span>IA privée</span></label>
+            <label class="chip"><input type="checkbox" name="need" value="Maintenance" /><span>Maintenance</span></label>
+          </fieldset>
+          <label class="field"><span>Votre projet en quelques lignes *</span><textarea name="message" rows="4" required></textarea></label>
+          <button type="submit" class="btn btn--blue btn--block">Envoyer ma demande <span aria-hidden="true">→</span></button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="footer__brand"><img src="assets/logo-mark-blanc-vert-sm.png" alt="" width="64" height="35" /><span class="wordmark">wimbel</span></div>
+        <p>Sites web, automatisation des process et infrastructure IA privée pour les entreprises.</p>
+      </div>
+      <div>
+        <h3>Expertises</h3>
+        <a href="#sites-web">Création de sites web</a>
+        <a href="#automatisation">Automatisation</a>
+        <a href="#ia">Infrastructure IA privée</a>
+        <a href="#maintenance">Hébergement &amp; maintenance</a>
+      </div>
+      <div>
+        <h3>Entreprise</h3>
+        <a href="#approche">Notre méthode</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="#contact">Démarrer un projet</a>
+        <a href="mailto:wimbel.contact@gmail.com">wimbel.contact@gmail.com</a>
+        <span>France</span>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year">2026</span> Wimbel. Tous droits réservés.</span>
+      <a href="#top">Haut de page ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
