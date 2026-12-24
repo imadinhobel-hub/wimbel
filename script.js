@@ -219,7 +219,19 @@
       if (!ok) valid = false;
     });
     if (!valid) { setStatus("Merci de compléter les champs obligatoires.", "error"); return; }
-    if (form._honey.value) return; // robot
+    // Champ anti-robot (invisible, jamais rempli par un humain ni par le remplissage auto) :
+    // s'il est rempli, on ne transmet rien, mais on n'abandonne jamais sans message.
+    if (form.elements._honey.value) {
+      form.reset();
+      setStatus("Merci ! Votre demande a bien été envoyée. Nous revenons vers vous rapidement.", "ok");
+      return;
+    }
+
+    // FormSubmit refuse les pages ouvertes en double-cliquant sur le fichier (file://)
+    if (location.protocol === "file:") {
+      setStatus(`Le formulaire ne fonctionne que sur le site en ligne. En attendant, écrivez-nous à ${EMAIL}.`, "error");
+      return;
+    }
 
     const data = new FormData(form);
     const payload = {
@@ -242,11 +254,21 @@
         body: JSON.stringify(payload),
       });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok || String(json.success) !== "true") throw new Error(json.message || res.status);
+      if (!res.ok || String(json.success) !== "true") {
+        const reason = String(json.message || `HTTP ${res.status}`);
+        console.warn("FormSubmit :", reason);
+        // Premier envoi : FormSubmit attend que le propriétaire active le formulaire par e-mail
+        if (/activ/i.test(reason)) {
+          setStatus(`Le formulaire est en cours d'activation. Merci de réessayer un peu plus tard, ou écrivez-nous à ${EMAIL}.`, "error");
+          return;
+        }
+        throw new Error(reason);
+      }
       form.reset();
       setStatus("Merci ! Votre demande a bien été envoyée. Nous revenons vers vous rapidement.", "ok");
       showToast("Demande envoyée, merci !");
     } catch (err) {
+      console.warn("Envoi du formulaire impossible :", err);
       setStatus(`L'envoi n'a pas fonctionné. Écrivez-nous directement à ${EMAIL}.`, "error");
     } finally {
       submitBtn.disabled = false;
