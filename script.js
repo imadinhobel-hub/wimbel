@@ -247,11 +247,19 @@
 
     submitBtn.disabled = true;
     setStatus("Envoi en cours…");
+    // FormSubmit peut mettre 1 à 2 minutes à répondre : on rassure le visiteur au bout
+    // de 2 s, l'envoi se termine en arrière-plan (une erreur éventuelle reste affichée).
+    const waitTimer = setTimeout(() => {
+      setStatus("Merci ! Votre demande est prise en compte, l'envoi se termine en arrière-plan. Vous pouvez continuer votre visite.", "ok");
+    }, 2000);
+    const body = JSON.stringify(payload);
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
+        body,
+        // L'envoi continue même si le visiteur quitte la page (limité à 64 Ko par les navigateurs)
+        keepalive: body.length < 20000,
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || String(json.success) !== "true") {
@@ -271,6 +279,7 @@
       console.warn("Envoi du formulaire impossible :", err);
       setStatus(`L'envoi n'a pas fonctionné. Écrivez-nous directement à ${EMAIL}.`, "error");
     } finally {
+      clearTimeout(waitTimer);
       submitBtn.disabled = false;
     }
   });
