@@ -266,34 +266,48 @@
       <div class="container mosaic-sticky">
         <div class="mosaic">
           <div class="mosaic__col">
-            <figure class="tile tile--white" data-mosaic="l1">
+            <figure class="tile is-active" data-mosaic="l1">
               <img src="assets/sites/midrara-accueil.jpg" alt="Page d'accueil du site Midrara" width="1600" height="737" loading="lazy" />
+              <figcaption><strong>Midrara</strong><span>Boutique en ligne</span><p>Boutique d'encens d'Oman : catalogue, guide et histoire de la marque.</p></figcaption>
+              <button type="button" class="tile__btn" aria-label="Voir en grand : Midrara" aria-pressed="true" hidden></button>
             </figure>
-            <figure class="tile tile--teal" data-mosaic="l2">
-              <img src="assets/media/realisation-chat-ia.jpg" alt="Assistant IA interne répondant à partir des documents de l'entreprise" width="1200" height="900" loading="lazy" />
-            </figure>
-            <figure class="tile tile--navy" data-mosaic="l3">
+            <figure class="tile" data-mosaic="l2">
               <img src="assets/sites/archi-accueil.jpg" alt="Page d'accueil d'un portfolio d'architecte" width="1885" height="800" loading="lazy" />
+              <figcaption><strong>Portfolio d'architecte</strong><span>Site vitrine</span><p>Une introduction animée, puis les projets présentés par catégorie.</p></figcaption>
+              <button type="button" class="tile__btn" aria-label="Voir en grand : Portfolio d'architecte" aria-pressed="false" hidden></button>
+            </figure>
+            <figure class="tile" data-mosaic="l3">
+              <img src="assets/media/realisation-chat-ia.jpg" alt="Assistant IA interne répondant à partir des documents de l'entreprise" width="1200" height="900" loading="lazy" />
+              <figcaption><strong>Assistant interne</strong><span>IA privée</span><p>Il répond à partir des documents de l'entreprise et cite sa source. Exemple de démonstration.</p></figcaption>
+              <button type="button" class="tile__btn" aria-label="Voir en grand : Assistant interne" aria-pressed="false" hidden></button>
             </figure>
           </div>
 
           <div class="mosaic__center" data-mosaic="c">
-            <img src="assets/media/realisation-dashboard.jpg" alt="Tableau de bord de données consolidées automatiquement" width="1200" height="1500" loading="lazy" />
-            <div class="mosaic__title">
-              <h2 class="title title--light"><span>Nos</span> Réalisations</h2>
-              <p>Sites, tableaux de bord et IA privée : ce que nous livrons à nos clients.</p>
+            <h2 class="title title--light"><span>Nos</span> Réalisations</h2>
+            <p class="mosaic__lead">Sites, tableaux de bord et IA privée : ce que nous concevons pour les entreprises.</p>
+            <!-- Aperçu du projet survolé ou cliqué (script.js) ; ordinateur uniquement -->
+            <div class="stage">
+              <div class="stage__img"><img src="assets/sites/midrara-accueil.jpg" alt="Page d'accueil du site Midrara" width="1600" height="737" loading="lazy" /></div>
+              <div class="stage__text" aria-live="polite"><strong>Midrara</strong><p>Boutique d'encens d'Oman : catalogue, guide et histoire de la marque.</p></div>
             </div>
           </div>
 
           <div class="mosaic__col">
-            <figure class="tile tile--teal" data-mosaic="r1">
-              <img src="assets/sites/midrara-produit.jpg" alt="Fiche produit du site Midrara" width="1600" height="738" loading="lazy" />
-            </figure>
-            <figure class="tile tile--navy" data-mosaic="r2">
+            <figure class="tile" data-mosaic="r1">
               <img src="assets/sites/caseman-accueil.jpg" alt="Page d'accueil du site Caseman" width="1600" height="739" loading="lazy" />
+              <figcaption><strong>Caseman</strong><span>Site vitrine</span><p>Le site d'une agence qui conçoit des études de cas pour les certificateurs et les écoles.</p></figcaption>
+              <button type="button" class="tile__btn" aria-label="Voir en grand : Caseman" aria-pressed="false" hidden></button>
             </figure>
-            <figure class="tile tile--white" data-mosaic="r3">
-              <img src="assets/sites/archi-projets.jpg" alt="Galerie de projets d'un portfolio d'architecte" width="1851" height="636" loading="lazy" />
+            <figure class="tile" data-mosaic="r2">
+              <img src="assets/sites/midrara-produit.jpg" alt="Fiche produit du site Midrara" width="1600" height="738" loading="lazy" />
+              <figcaption><strong>Midrara, fiche produit</strong><span>Boutique en ligne</span><p>Choix du poids, prix et origine du produit réunis sur un seul écran.</p></figcaption>
+              <button type="button" class="tile__btn" aria-label="Voir en grand : Midrara, fiche produit" aria-pressed="false" hidden></button>
+            </figure>
+            <figure class="tile" data-mosaic="r3">
+              <img src="assets/media/realisation-dashboard.jpg" alt="Tableau de bord de données consolidées automatiquement" width="1200" height="1500" loading="lazy" />
+              <figcaption><strong>Tableau de bord</strong><span>Automatisation</span><p>Les données de l'entreprise consolidées automatiquement. Exemple avec des chiffres fictifs.</p></figcaption>
+              <button type="button" class="tile__btn" aria-label="Voir en grand : Tableau de bord" aria-pressed="false" hidden></button>
             </figure>
           </div>
         </div>

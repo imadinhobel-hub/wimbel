@@ -94,6 +94,39 @@
   }
 
   /* ==========================================================
+     Réalisations : survoler, cliquer ou atteindre une tuile au
+     clavier l'affiche en grand dans le panneau central
+     ========================================================== */
+  const stageImg = $(".stage__img");
+  if (stageImg) {
+    const stageText = $(".stage__text");
+    const tilesList = $$(".mosaic .tile");
+    const showTile = (tile) => {
+      if (tile.classList.contains("is-active")) return;
+      tilesList.forEach((t) => {
+        t.classList.toggle("is-active", t === tile);
+        $(".tile__btn", t).setAttribute("aria-pressed", String(t === tile));
+      });
+      const img = $("img", tile).cloneNode();
+      img.loading = "eager";
+      const previous = $$("img", stageImg);
+      stageImg.append(img);
+      const clean = () => previous.forEach((p) => p.remove());
+      if (mqReduce.matches || !img.animate) clean();
+      else img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" }).onfinish = clean;
+      $("strong", stageText).textContent = $("figcaption strong", tile).textContent;
+      $("p", stageText).textContent = $("figcaption p", tile).textContent;
+    };
+    tilesList.forEach((tile) => {
+      const btn = $(".tile__btn", tile);
+      btn.hidden = false;
+      btn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") showTile(tile); });
+      btn.addEventListener("focus", () => showTile(tile));
+      btn.addEventListener("click", () => showTile(tile));
+    });
+  }
+
+  /* ==========================================================
      Animations pilotées par le scroll (GSAP + ScrollTrigger)
      Sans JS ou sans GSAP, tout reste visible dans son état final.
      ========================================================== */
