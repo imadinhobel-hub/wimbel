@@ -72,11 +72,12 @@
      Vidéo du héros : pas de vidéo si animations réduites,
      ni sur mobile avec une connexion lente (l'image reste affichée)
      ========================================================== */
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const slow = !!conn && (conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || ""));
+  const allowVideo = () => !mqReduce.matches && !(slow && !mqDesktop.matches);
+
   const video = $(".hero__video");
   if (video) {
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const slow = !!conn && (conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || ""));
-    const allowVideo = () => !mqReduce.matches && !(slow && !mqDesktop.matches);
     let loaded = false;
     let inView = true;
 
@@ -93,37 +94,130 @@
     sync();
   }
 
-  /* ==========================================================
-     Réalisations : survoler, cliquer ou atteindre une tuile au
-     clavier l'affiche en grand dans le panneau central
-     ========================================================== */
-  const stageImg = $(".stage__img");
-  if (stageImg) {
-    const stageText = $(".stage__text");
-    const tilesList = $$(".mosaic .tile");
-    const showTile = (tile) => {
-      if (tile.classList.contains("is-active")) return;
-      tilesList.forEach((t) => {
-        t.classList.toggle("is-active", t === tile);
-        $(".tile__btn", t).setAttribute("aria-pressed", String(t === tile));
-      });
-      const img = $("img", tile).cloneNode();
-      img.loading = "eager";
-      const previous = $$("img", stageImg);
-      stageImg.append(img);
-      const clean = () => previous.forEach((p) => p.remove());
-      if (mqReduce.matches || !img.animate) clean();
-      else img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" }).onfinish = clean;
-      $("strong", stageText).textContent = $("figcaption strong", tile).textContent;
-      $("p", stageText).textContent = $("figcaption p", tile).textContent;
-    };
-    tilesList.forEach((tile) => {
-      const btn = $(".tile__btn", tile);
-      btn.hidden = false;
-      btn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") showTile(tile); });
-      btn.addEventListener("focus", () => showTile(tile));
-      btn.addEventListener("click", () => showTile(tile));
+  const playVideo = (v) => {
+    if (!allowVideo()) return;
+    if (!v.src) {
+      v.addEventListener("playing", () => v.classList.add("is-ready"), { once: true });
+      v.src = v.dataset.src;
+    }
+    v.play().catch(() => {});
+  };
+
+  /* Cartes expertises : la vidéo ne s'anime qu'au survol ou au focus clavier */
+  $$(".svc-card").forEach((card) => {
+    const v = $(".svc-card__video", card);
+    if (!v) return;
+    card.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") playVideo(v); });
+    card.addEventListener("pointerleave", () => v.pause());
+    card.addEventListener("focus", () => { if (card.matches(":focus-visible")) playVideo(v); });
+    card.addEventListener("blur", () => v.pause());
+  });
+
+  /* Services en grand : seules les vidéos réellement à l'écran sont lues */
+  const films = $(".films");
+  const filmVideos = $$(".film__frame video");
+  let filmsInView = false;
+  let filmsPinned = false;
+  let filmsPos = 0; // position en mode scène : 0 = premier service, 3 = dernier
+  const filmSeen = new Set();
+  const syncFilms = () => {
+    filmVideos.forEach((v, i) => {
+      // En mode scène, un service est visible s'il est à moins d'une coupe de la position
+      const visible = filmsPinned ? filmsInView && Math.abs(filmsPos - i) < 0.8 : filmSeen.has(i);
+      if (!visible || !allowVideo()) { if (!v.paused) v.pause(); } else if (v.paused) playVideo(v);
     });
+  };
+  if (films && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { filmsInView = e.isIntersecting; syncFilms(); }, { rootMargin: "200px" }).observe(films);
+    filmVideos.forEach((v, i) => {
+      new IntersectionObserver(([e]) => { filmSeen[e.isIntersecting ? "add" : "delete"](i); syncFilms(); }, { rootMargin: "100px" }).observe(v.parentElement);
+    });
+    mqReduce.addEventListener("change", syncFilms);
+  }
+
+  /* ==========================================================
+     Réalisations : le projet choisi défile sur l'ordinateur et le
+     téléphone. Sans choix du visiteur, les projets s'enchaînent.
+     ========================================================== */
+  const reals = $(".reals");
+  if (reals) {
+    const buttons = $$(".real__btn", reals);
+    const views = $$(".device__view", reals);
+    const ambient = $(".reals__ambient", reals);
+    let current = 0;
+    let chosen = false; // le visiteur a choisi : on reste sur son projet
+    let realsInView = false;
+    reals.classList.add("is-live");
+
+    const videos = () => views.map((view) => $(".layer:last-child video", view)).filter(Boolean);
+    const addVideo = (view) => {
+      const layer = $(".layer:last-child", view);
+      if (!allowVideo() || $("video", layer)) return;
+      const v = document.createElement("video");
+      v.muted = true;
+      v.playsInline = true;
+      v.tabIndex = -1;
+      v.dataset.src = `assets/reals/${buttons[current].dataset.real}-${view.dataset.view}.mp4`;
+      layer.append(v);
+      if (view.dataset.view !== "pc") { v.loop = true; return; }
+      const item = buttons[current].closest(".real");
+      const bar = $(".real__bar", item);
+      v.addEventListener("timeupdate", () => { if (v.duration && item.classList.contains("is-on")) bar.style.transform = `scaleX(${v.currentTime / v.duration})`; });
+      v.addEventListener("ended", () => {
+        if (chosen) v.play().catch(() => {});
+        else show((current + 1) % buttons.length);
+      });
+    };
+    const syncReals = () => {
+      if (realsInView) views.forEach(addVideo);
+      videos().forEach((v) => { if (realsInView && allowVideo()) playVideo(v); else v.pause(); });
+    };
+
+    function show(i) {
+      if (i === current) return;
+      current = i;
+      const id = buttons[i].dataset.real;
+      buttons.forEach((b, k) => {
+        b.setAttribute("aria-pressed", String(k === i));
+        b.closest(".real").classList.toggle("is-on", k === i);
+        $(".real__bar", b.closest(".real")).style.transform = "scaleX(0)";
+      });
+      views.forEach((view) => {
+        const old = $$(".layer", view);
+        const layer = document.createElement("div");
+        layer.className = "layer is-in";
+        const img = new Image();
+        img.alt = "";
+        img.src = `assets/reals/${id}-${view.dataset.view}.jpg`;
+        layer.append(img);
+        view.append(layer);
+        const clean = () => old.forEach((el) => { $$("video", el).forEach((v) => { v.pause(); v.removeAttribute("src"); v.load(); }); el.remove(); });
+        layer.addEventListener("animationend", clean, { once: true });
+      });
+      const glow = new Image();
+      glow.alt = "";
+      glow.style.opacity = 0;
+      glow.onload = () => {
+        ambient.append(glow);
+        glow.getBoundingClientRect(); // force le navigateur à prendre en compte l'opacité de départ
+        glow.style.opacity = 1;
+        setTimeout(() => $$("img", ambient).slice(0, -1).forEach((el) => el.remove()), 1000);
+      };
+      glow.src = `assets/reals/${id}-fond.jpg`;
+      syncReals();
+    }
+
+    buttons.forEach((b, i) => b.addEventListener("click", () => {
+      chosen = true;
+      show(i);
+      // Sur mobile, l'écran est au-dessus de la liste : on y remonte s'il n'est plus visible
+      const rig = $(".rig", reals);
+      if (rig.getBoundingClientRect().top < 0) rig.scrollIntoView({ block: "start" });
+    }));
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => { realsInView = e.isIntersecting; syncReals(); }, { rootMargin: "100px" }).observe($(".rig", reals));
+    }
+    mqReduce.addEventListener("change", syncReals);
   }
 
   /* ==========================================================
@@ -182,42 +276,83 @@
         });
     });
 
-    /* 8. Mosaïque : les images arrivent de l'extérieur et se rangent (ordinateur uniquement) */
-    if (desktop) {
-      // La grille devient collante (CSS) : elle reste entière à l'écran pendant l'assemblage
-      document.documentElement.classList.add("mosaic-scroll");
-      const mosaic = $(".mosaic-section");
-      const vh = () => window.innerHeight;
-      // Même ordre et mêmes écarts que le brief (bottom, 98 %, 95 %, 90 %, 85 %, 80 %),
-      // mais tout est rangé un demi-écran avant la fin, pour laisser la grille immobile un moment.
-      const HOLD = 0.5;
-      const endAt = (offset) => () => `bottom bottom+=${Math.round((HOLD - offset) * vh())}`;
-      const tiles = {
-        l1: { x: () => -0.70 * vh(), y: -100, end: endAt(0) },
-        l2: { x: () => -0.75 * vh(), y: 0, end: endAt(0.05) },
-        l3: { x: () => -0.75 * vh(), y: 400, end: endAt(0.15) },
-        r1: { x: () => 1.00 * vh(), y: -300, end: endAt(0.02) },
-        r2: { x: () => 0.75 * vh(), y: 0, end: endAt(0.10) },
-        r3: { x: () => 0.60 * vh(), y: 700, end: endAt(0.20) },
-      };
-      Object.entries(tiles).forEach(([key, t]) => {
-        const el = $(`[data-mosaic="${key}"]`);
-        gsap.fromTo(el,
-          { x: t.x, y: t.y, scale: 2 },
-          {
-            x: 0, y: 0, scale: 1, ease: "none",
-            scrollTrigger: { trigger: mosaic, start: "top 50%", end: t.end, invalidateOnRefresh: true, ...scrub },
-          });
-      });
-      const center = $('[data-mosaic="c"]');
-      gsap.fromTo(center,
-        { scale: () => window.innerWidth / center.offsetWidth },
+    /* 8. Réalisations : les écrans se redressent en arrivant, puis suivent la souris */
+    if ($(".rig")) {
+      gsap.fromTo(".rig__tilt",
+        desktop ? { rotationX: 26, rotationY: -40, scale: 0.8 } : { rotationX: 20, rotationY: -20, scale: 0.9 },
         {
-          scale: 1, ease: "none",
-          scrollTrigger: { trigger: mosaic, start: "top 50%", end: endAt(0), invalidateOnRefresh: true, ...scrub },
+          ...(desktop ? { rotationX: 3, rotationY: -13 } : { rotationX: 2, rotationY: -7 }), scale: 1, ease: "none",
+          scrollTrigger: { trigger: ".rig", start: "top bottom", end: "center 55%", ...scrub },
         });
-      return () => document.documentElement.classList.remove("mosaic-scroll");
+      if (desktop && window.matchMedia("(pointer: fine)").matches) {
+        const zone = $(".reals");
+        const turnY = gsap.quickTo(".rig__move", "rotationY", { duration: 0.7, ease: "power2.out" });
+        const turnX = gsap.quickTo(".rig__move", "rotationX", { duration: 0.7, ease: "power2.out" });
+        const onMove = (e) => {
+          const r = zone.getBoundingClientRect();
+          turnY(((e.clientX - r.left) / r.width - 0.5) * 9);
+          turnX(((e.clientY - r.top) / r.height - 0.5) * -6);
+        };
+        const onLeave = () => { turnY(0); turnX(0); };
+        zone.addEventListener("pointermove", onMove);
+        zone.addEventListener("pointerleave", onLeave);
+        return () => { zone.removeEventListener("pointermove", onMove); zone.removeEventListener("pointerleave", onLeave); };
+      }
     }
+  });
+
+  /* 6 bis. Services en grand : chaque service tranche le précédent en diagonale.
+     Une unité = 110vh de défilement : 60vh de coupe, 50vh de lecture. */
+  mm.add("(min-width: 960px) and (min-height: 440px) and (prefers-reduced-motion: no-preference)", () => {
+    if (!films) return;
+    const root = document.documentElement;
+    const steps = $$(".film", films);
+    root.classList.add("films-scroll");
+    filmsPinned = true;
+
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: films, start: () => `top ${$("#header").offsetHeight}px`, end: "bottom bottom", scrub: true, invalidateOnRefresh: true,
+        onUpdate: (self) => { filmsPos = self.progress * (steps.length - 1); syncFilms(); },
+      },
+    });
+    tl.to($(".films__bar"), { scaleX: 1, duration: 3.3 }, 0);
+    steps.slice(1).forEach((step, k) => {
+      const at = 0.25 + k * 1.1;
+      tl.fromTo(step,
+        { clipPath: "polygon(0% 130%, 100% 100%, 100% 130%, 0% 160%)" },
+        { clipPath: "polygon(0% 0%, 100% -30%, 100% 100%, 0% 130%)", duration: 0.6 }, at)
+        .fromTo($$(".film__frame img, .film__frame video", step), { scale: 1.18 }, { scale: 1, duration: 0.6 }, at);
+    });
+
+    // Les liens du menu et des cartes visent un service précis dans la scène
+    const goTo = (hash) => {
+      const i = steps.findIndex((el) => "#" + el.id === hash);
+      if (i < 0) return false;
+      const top = films.getBoundingClientRect().top + window.scrollY - $("#header").offsetHeight;
+      const span = films.offsetHeight - $(".films__pin").offsetHeight;
+      window.scrollTo({ top: Math.round(top + (span * i) / (steps.length - 1)) });
+      return true;
+    };
+    const onClick = (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (goTo(link.hash)) { e.preventDefault(); history.pushState(null, "", link.hash); }
+    };
+    const onHash = () => goTo(location.hash);
+    document.addEventListener("click", onClick);
+    window.addEventListener("popstate", onHash);
+    window.addEventListener("load", onHash);
+
+    return () => {
+      root.classList.remove("films-scroll");
+      filmsPinned = false;
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("popstate", onHash);
+      window.removeEventListener("load", onHash);
+      syncFilms();
+    };
   });
 
   // Recalcule les positions une fois les polices et les images chargées
