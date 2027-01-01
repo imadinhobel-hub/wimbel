@@ -342,11 +342,11 @@
           <p class="lead">Décrivez-nous votre besoin, même si votre idée n'est pas encore précise. Nous revenons vers vous pour échanger sur les prochaines étapes.</p>
           <p class="contact__direct">Vous préférez l'e-mail&nbsp;? Écrivez-nous directement à <a href="mailto:wimbel.contact@gmail.com" class="link">wimbel.contact@gmail.com</a></p>
         </div>
-        <form class="form" id="contactForm" action="https://formsubmit.co/wimbel.contact@gmail.com" method="POST" novalidate>
-          <!-- Envoi via FormSubmit (gratuit, sans serveur) : https://formsubmit.co -->
-          <input type="hidden" name="_subject" value="Nouvelle demande depuis le site Wimbel" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <!-- Envoi via Web3Forms (sans serveur) : https://web3forms.com. La clé est publique par conception. -->
+          <input type="hidden" name="access_key" value="1eaa5e61-05d4-4808-8a67-622de4e03e95" />
+          <input type="hidden" name="subject" value="Nouvelle demande depuis le site Wimbel" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form__row">
             <label class="field"><span>Nom *</span><input type="text" name="name" required autocomplete="name" /></label>
             <label class="field"><span>Entreprise</span><input type="text" name="company" autocomplete="organization" /></label>
@@ -400,6 +400,6 @@
 
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=2" defer></script>
 </body>
 </html>

@@ -235,10 +235,10 @@
 
   const form = document.getElementById("contactForm");
   if (!form) return;
-  /* Envoi par FormSubmit (gratuit, sans serveur : compatible GitHub Pages).
+  /* Envoi par Web3Forms (sans serveur : compatible GitHub Pages).
      Sans JavaScript, l'attribut action du formulaire fait le même envoi. */
   const EMAIL = "wimbel.contact@gmail.com";
-  const ENDPOINT = `https://formsubmit.co/ajax/${EMAIL}`;
+  const ENDPOINT = form.action;
   const status = document.getElementById("formStatus");
   const submitBtn = form.querySelector('button[type="submit"]');
   const setStatus = (msg, type) => { status.textContent = msg; status.className = "form__status" + (type ? " is-" + type : ""); };
@@ -252,25 +252,19 @@
       if (!ok) valid = false;
     });
     if (!valid) { setStatus("Merci de compléter les champs obligatoires.", "error"); return; }
-    // Champ anti-robot (invisible, jamais rempli par un humain ni par le remplissage auto) :
-    // s'il est rempli, on ne transmet rien, mais on n'abandonne jamais sans message.
-    if (form.elements._honey.value) {
+    // Case anti-robot (invisible, jamais cochée par un humain) :
+    // si elle est cochée, on ne transmet rien, mais on n'abandonne jamais sans message.
+    if (form.elements.botcheck.checked) {
       form.reset();
       setStatus("Merci ! Votre demande a bien été envoyée. Nous revenons vers vous rapidement.", "ok");
       return;
     }
 
-    // FormSubmit refuse les pages ouvertes en double-cliquant sur le fichier (file://)
-    if (location.protocol === "file:") {
-      setStatus(`Le formulaire ne fonctionne que sur le site en ligne. En attendant, écrivez-nous à ${EMAIL}.`, "error");
-      return;
-    }
-
     const data = new FormData(form);
     const payload = {
-      _subject: data.get("_subject"),
-      _template: "table",
-      _replyto: data.get("email"),
+      access_key: data.get("access_key"),
+      subject: data.get("subject"),
+      replyto: data.get("email"),
       Nom: data.get("name"),
       Entreprise: data.get("company") || "—",
       Email: data.get("email"),
@@ -280,11 +274,6 @@
 
     submitBtn.disabled = true;
     setStatus("Envoi en cours…");
-    // FormSubmit peut mettre 1 à 2 minutes à répondre : on rassure le visiteur au bout
-    // de 2 s, l'envoi se termine en arrière-plan (une erreur éventuelle reste affichée).
-    const waitTimer = setTimeout(() => {
-      setStatus("Merci ! Votre demande est prise en compte, l'envoi se termine en arrière-plan. Vous pouvez continuer votre visite.", "ok");
-    }, 2000);
     const body = JSON.stringify(payload);
     try {
       const res = await fetch(ENDPOINT, {
@@ -296,14 +285,7 @@
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || String(json.success) !== "true") {
-        const reason = String(json.message || `HTTP ${res.status}`);
-        console.warn("FormSubmit :", reason);
-        // Premier envoi : FormSubmit attend que le propriétaire active le formulaire par e-mail
-        if (/activ/i.test(reason)) {
-          setStatus(`Le formulaire est en cours d'activation. Merci de réessayer un peu plus tard, ou écrivez-nous à ${EMAIL}.`, "error");
-          return;
-        }
-        throw new Error(reason);
+        throw new Error(String(json.body?.message || json.message || `HTTP ${res.status}`));
       }
       form.reset();
       setStatus("Merci ! Votre demande a bien été envoyée. Nous revenons vers vous rapidement.", "ok");
@@ -312,7 +294,6 @@
       console.warn("Envoi du formulaire impossible :", err);
       setStatus(`L'envoi n'a pas fonctionné. Écrivez-nous directement à ${EMAIL}.`, "error");
     } finally {
-      clearTimeout(waitTimer);
       submitBtn.disabled = false;
     }
   });
