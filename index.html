@@ -11,10 +11,8 @@
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="assets/favicon-vert.png" />
   <link rel="apple-touch-icon" href="assets/favicon-vert.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=15" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Wimbel","description":"Création de sites web, automatisation des processus et infrastructure d'IA privée pour les entreprises.","areaServed":"FR","serviceType":["Création de site web","Automatisation des processus","Infrastructure IA privée","Hébergement et maintenance"]}</script>
 </head>
 <body>
@@ -90,6 +88,12 @@
             </a>
           </li>
           <li class="menu__item">
+            <a class="menu__link" href="#qui-sommes-nous">
+              <span class="menu__label">À&nbsp;propos</span>
+              <small>Qui sommes-nous</small>
+            </a>
+          </li>
+          <li class="menu__item">
             <a class="menu__link" href="#faq">
               <span class="menu__label">FAQ</span>
               <small>Questions fréquentes</small>
@@ -133,7 +137,30 @@
       </div>
     </section>
 
-    <!-- ============ 3 + 4. RIDEAU BLANC + CARTES SERVICES ============ -->
+    <!-- ============ 3. RIDEAU BLANC : QUI SOMMES-NOUS ============ -->
+    <section class="section about" id="qui-sommes-nous">
+      <div class="container about__grid">
+        <div class="prose">
+          <h2 class="title title--md"><span>Qui</span> Sommes-nous&nbsp;?</h2>
+          <p class="about__intro">L'informatique est notre métier. La data et l'intelligence artificielle sont notre spécialité.</p>
+          <p>Wimbel s'appuie sur de solides bases techniques, acquises en formation informatique&nbsp;: programmer, protéger un système, organiser des données. Nous approfondissons ce socle par une spécialisation en data et en IA, pour vous apporter une expertise pointue dans ces deux domaines.</p>
+          <p>Ces compétences, nous les avons mises en pratique au fil de nos expériences, sur des besoins concrets&nbsp;: comprendre une façon de travailler, construire l'outil adapté, puis le faire fonctionner au quotidien.</p>
+          <h3>L'IA est un outil, le métier reste le nôtre</h3>
+          <p>Nous utilisons l'IA comme un outil de travail, en complément de nos compétences. Elle accélère certaines tâches. L'analyse de votre besoin, les choix techniques et la vérification du code restent entre nos mains. Ce que nous vous livrons, nous savons l'expliquer, le corriger et le faire évoluer.</p>
+        </div>
+
+        <dl class="skills">
+          <div><dt>Programmation</dt><dd>Nous écrivons, relisons et testons le code de vos sites et de vos outils.</dd></div>
+          <div><dt>Cybersécurité</dt><dd>Accès, sauvegardes, mises à jour&nbsp;: la protection de vos outils est prévue dès leur conception.</dd></div>
+          <div><dt>Data</dt><dd>Nous structurons, croisons et contrôlons vos données pour que vos chiffres soient fiables.</dd></div>
+          <div><dt>Intelligence artificielle</dt><dd>Nous choisissons le modèle adapté, le relions à vos documents et vérifions ses réponses.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container sep" aria-hidden="true"><span class="sep__line"></span></div>
+
+    <!-- ============ 4. CARTES SERVICES ============ -->
     <section class="section expertises" id="expertises">
       <div class="container">
         <header class="section-head">
@@ -399,6 +426,7 @@
             <label class="chip"><input type="checkbox" name="need" value="Maintenance" /><span>Maintenance</span></label>
           </fieldset>
           <label class="field"><span>Votre projet en quelques lignes *</span><textarea name="message" rows="4" required></textarea></label>
+          <p class="form__note">Les champs marqués d'un * sont obligatoires. Vos informations servent uniquement à répondre à votre demande. Pour en savoir plus et connaître vos droits : <a href="confidentialite.html">politique de confidentialité</a>.</p>
           <button type="submit" class="btn btn--blue btn--block">Envoyer ma demande <span aria-hidden="true">→</span></button>
           <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
@@ -421,6 +449,7 @@
       </div>
       <div>
         <h3>Entreprise</h3>
+        <a href="#qui-sommes-nous">Qui sommes-nous</a>
         <a href="#approche">Notre méthode</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -433,6 +462,7 @@
     </div>
     <div class="container footer__bottom">
       <span>© <span id="year">2026</span> Wimbel. Tous droits réservés.</span>
+      <nav class="footer__legal" aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></nav>
       <a href="#top">Haut de page ↑</a>
     </div>
   </footer>
