@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maintenance et hébergement de site internet | Wimbel</title>
+  <meta name="description" content="Mises à jour, sauvegardes, sécurité et modifications : Wimbel suit le site internet de votre entreprise dans la durée. Exemples, autodiagnostic et méthode." />
+  <meta name="theme-color" content="#0A1F4F" />
+  <meta property="og:title" content="Maintenance et hébergement de site internet | Wimbel" />
+  <meta property="og:description" content="Mises à jour, sauvegardes, sécurité et modifications : Wimbel suit le site internet de votre entreprise dans la durée. Exemples, autodiagnostic et méthode." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wimbel.fr/maintenance-site-web.html" />
+  <meta property="og:site_name" content="Wimbel" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:image" content="https://wimbel.fr/assets/partage-maintenance.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Maintenance et hébergement de site internet, par Wimbel" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://wimbel.fr/maintenance-site-web.html" />
+  <link rel="icon" type="image/png" href="assets/favicon-vert.png" />
+  <link rel="apple-touch-icon" href="assets/favicon-vert.png" />
+  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=18" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Maintenance et hébergement","serviceType":"Maintenance et hébergement","description":"Mises à jour, sauvegardes, sécurité et modifications : Wimbel suit le site internet de votre entreprise dans la durée. Exemples, autodiagnostic et méthode.","url":"https://wimbel.fr/maintenance-site-web.html","areaServed":"FR","provider":{"@type":"ProfessionalService","@id":"https://wimbel.fr/#entreprise","name":"Wimbel","url":"https://wimbel.fr/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://wimbel.fr/"},{"@type":"ListItem","position":2,"name":"Maintenance et hébergement","item":"https://wimbel.fr/maintenance-site-web.html"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- ============ 1. BARRE DU HAUT (disparaît au scroll) ============ -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>Sites web · Automatisation · IA privée — basés en France</span>
+      <nav class="topbar__links" aria-label="Liens rapides">
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact">Nous contacter</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ============ 1. MENU BLANC (reste collé) ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="brand" aria-label="Wimbel — accueil">
+        <img src="assets/logo-mark-vert.png" alt="" width="62" height="34" />
+        <span class="wordmark">wimbel</span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul class="menu__list">
+          <li class="menu__item has-mega">
+            <button class="menu__link" type="button" aria-expanded="false" aria-controls="mega-expertises">
+              <span class="menu__label">Expertises
+                <svg class="menu__chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg>
+              </span>
+              <small>Nos 4 savoir-faire</small>
+            </button>
+            <div class="mega" id="mega-expertises">
+              <div class="mega__grid">
+                <a class="mega-card" href="creation-site-web.html">
+                  <span class="mega-card__img"><img src="assets/media/service-sites.jpg" alt="" width="400" height="250" loading="lazy" /></span>
+                  <strong>Sites web clés en main</strong>
+                  <span>Un site sur mesure pour présenter votre activité et vendre en ligne.</span>
+                  <em>En savoir plus <span aria-hidden="true">→</span></em>
+                </a>
+                <a class="mega-card" href="automatisation.html">
+                  <span class="mega-card__img"><img src="assets/media/mosaic-flux.jpg" alt="" width="400" height="250" loading="lazy" /></span>
+                  <strong>Automatisation des process</strong>
+                  <span>Vos logiciels connectés, vos contrôles et rapports produits seuls.</span>
+                  <em>En savoir plus <span aria-hidden="true">→</span></em>
+                </a>
+                <a class="mega-card" href="ia-privee.html">
+                  <span class="mega-card__img"><img src="assets/media/mosaic-ia.jpg" alt="" width="400" height="250" loading="lazy" /></span>
+                  <strong>Infrastructure IA privée</strong>
+                  <span>Votre propre IA, sur vos serveurs, connectée à vos données.</span>
+                  <em>En savoir plus <span aria-hidden="true">→</span></em>
+                </a>
+                <a class="mega-card" href="maintenance-site-web.html">
+                  <span class="mega-card__img"><img src="assets/media/mosaic-infra.jpg" alt="" width="400" height="250" loading="lazy" /></span>
+                  <strong>Hébergement &amp; maintenance</strong>
+                  <span>Sécurité, mises à jour et évolutions, dans la durée.</span>
+                  <em>En savoir plus <span aria-hidden="true">→</span></em>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="index.html#savoir-faire">
+              <span class="menu__label">Réalisations</span>
+              <small>Ce que nous livrons</small>
+            </a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="index.html#approche">
+              <span class="menu__label">Méthode</span>
+              <small>Comment nous travaillons</small>
+            </a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="index.html#qui-sommes-nous">
+              <span class="menu__label">À&nbsp;propos</span>
+              <small>Qui sommes-nous</small>
+            </a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="index.html#faq">
+              <span class="menu__label">FAQ</span>
+              <small>Questions fréquentes</small>
+            </a>
+          </li>
+        </ul>
+        <a href="index.html#contact" class="btn btn--blue menu__cta">Démarrer un projet</a>
+      </nav>
+
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="menu-backdrop" id="menuBackdrop" hidden></div>
+
+  <main id="contenu">
+
+    <!-- ============ PRÉSENTATION ============ -->
+    <section class="film service-hero" id="top">
+      <img class="film__ambient" src="assets/media/ambiance-maintenance.jpg" alt="" width="960" height="540" />
+      <div class="container film__inner">
+        <div class="film__text">
+          <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> <span aria-hidden="true">/</span> <span aria-current="page">Hébergement et maintenance</span></nav>
+          <h1 class="film__title">Maintenance de&nbsp;site&nbsp;web <span>et hébergement</span></h1>
+          <p>Un site internet a besoin d'être suivi après sa mise en ligne. Nous nous occupons de l'hébergement, de la sécurité, des sauvegardes et des évolutions, pour que vous puissiez vous concentrer sur votre activité.</p>
+          <div class="service-hero__actions">
+            <a href="index.html#contact" class="btn btn--white">Parler de votre besoin <span aria-hidden="true">→</span></a>
+            <a href="#diagnostic" class="btn btn--ghost">Évaluer votre site</a>
+          </div>
+        </div>
+        <div class="film__frame" aria-hidden="true">
+          <img src="assets/media/carte-maintenance.jpg" alt="" width="744" height="1188" />
+          <video muted loop playsinline preload="none" tabindex="-1" data-src="assets/media/carte-maintenance.mp4"></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXEMPLES ============ -->
+    <section class="section" id="exemples">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="title title--md"><span>Ce qu'on</span> Prend&nbsp;en&nbsp;charge</h2>
+          <p class="lead">Le contenu et la fréquence du suivi sont fixés avec vous, selon l'importance du site pour votre activité.</p>
+        </header>
+        <table class="compare">
+          <thead><tr><th scope="col">Sujet</th><th scope="col">Sans suivi</th><th scope="col">Avec Wimbel</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mises à jour</th><td data-label="Sans suivi">Le site vieillit et des failles connues restent ouvertes.</td><td data-label="Avec Wimbel">Les mises à jour sont installées, puis le site est vérifié.</td></tr>
+            <tr><th scope="row">Sauvegardes</th><td data-label="Sans suivi">Une erreur peut faire perdre des mois de travail.</td><td data-label="Avec Wimbel">Une copie récente permet de remettre le site en état.</td></tr>
+            <tr><th scope="row">Sécurité</th><td data-label="Sans suivi">Un piratage est parfois découvert par un client.</td><td data-label="Avec Wimbel">Les accès sont protégés et les anomalies sont recherchées.</td></tr>
+            <tr><th scope="row">Pannes</th><td data-label="Sans suivi">Personne ne sait qui appeler.</td><td data-label="Avec Wimbel">Vous avez un seul contact, et des délais d'intervention fixés ensemble.</td></tr>
+            <tr><th scope="row">Modifications</th><td data-label="Sans suivi">Un horaire ou un prix reste faux pendant des semaines.</td><td data-label="Avec Wimbel">Vous nous envoyez le changement et nous le faisons.</td></tr>
+            <tr><th scope="row">Nom de domaine</th><td data-label="Sans suivi">Un renouvellement oublié peut couper le site et les e-mails.</td><td data-label="Avec Wimbel">Les dates importantes sont suivies et vous êtes prévenu à temps.</td></tr>
+          </tbody>
+        </table>
+        <p class="more"><strong>Et bien plus encore.</strong> Nouvelle page, amélioration de la vitesse, suivi de vos <a class="link" href="automatisation.html">automatisations</a> ou de votre <a class="link" href="ia-privee.html">IA privée</a>&nbsp;: vos outils évoluent avec votre entreprise. <a href="index.html#contact" class="link">Parlons de votre besoin</a></p>
+      </div>
+    </section>
+
+    <!-- ============ AUTODIAGNOSTIC (script.js) ============ -->
+    <section class="estim" id="diagnostic">
+      <div class="container estim__grid">
+        <div>
+          <h2 class="film__title">Votre site est-il <span>bien suivi&nbsp;?</span></h2>
+          <p class="estim__lead">Cochez ce qui est vrai pour vous aujourd'hui.</p>
+          <form class="check" id="checkForm">
+            <label><input type="checkbox" /><span>Je sais quand mon site a été mis à jour pour la dernière fois.</span></label>
+            <label><input type="checkbox" /><span>Une sauvegarde récente existe ailleurs que sur le serveur.</span></label>
+            <label><input type="checkbox" /><span>Quelqu'un a déjà vérifié que cette sauvegarde fonctionne.</span></label>
+            <label><input type="checkbox" /><span>Le formulaire de contact a été testé ce mois-ci.</span></label>
+            <label><input type="checkbox" /><span>Je connais la date d'expiration de mon nom de domaine.</span></label>
+            <label><input type="checkbox" /><span>Je sais qui appeler si le site tombe en panne.</span></label>
+          </form>
+        </div>
+        <div class="estim__result" aria-live="polite">
+          <p><strong id="checkScore">0 / 6</strong> points couverts</p>
+          <p class="estim__days" id="checkText">Cochez les phrases qui correspondent à votre situation.</p>
+          <p class="estim__note">Ce repère rapide ne remplace pas un état des lieux. Rien n'est enregistré ni envoyé.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXEMPLE ============ -->
+    <section class="section alt" id="exemple">
+      <div class="container exemple__grid">
+        <div class="prose">
+          <h2 class="title title--md"><span>Un</span> Exemple</h2>
+          <p class="about__intro">Un point régulier, lisible en une minute.</p>
+          <p>Vous voyez ce qui a été vérifié, ce qui a été corrigé et ce qui demande votre accord. Pas besoin de connaissances techniques pour le comprendre.</p>
+          <p>Un problème repéré tôt se règle souvent avant que vos clients ne le remarquent.</p>
+        </div>
+        <figure class="controle">
+          <table>
+            <thead><tr><th scope="col">Contrôle</th><th scope="col">Constat</th><th scope="col">Résultat</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mises à jour</th><td>4 installées</td><td>Fait</td></tr>
+              <tr><th scope="row">Sauvegarde</th><td>Restauration testée</td><td>Fait</td></tr>
+              <tr><th scope="row">Formulaire</th><td>Message de test reçu</td><td>Fait</td></tr>
+              <tr class="is-alert"><th scope="row">Liens</th><td>1 lien cassé</td><td>Corrigé</td></tr>
+              <tr class="is-alert"><th scope="row">Nom de domaine</th><td>Expire dans 45 jours</td><td>À renouveler</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Exemple de suivi, avec des données fictives.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ DÉROULEMENT ============ -->
+    <section class="section" id="deroulement">
+      <div class="container approche__grid">
+        <div class="prose">
+          <h2 class="title title--md"><span>Comment ça</span> Se&nbsp;passe</h2>
+          <p>Nous commençons par comprendre l'état réel de votre site, puis nous fixons ensemble le niveau de suivi.</p>
+          <ol class="steps">
+            <li><b>01 — Nous faisons l'état des lieux.</b> Hébergement, accès, mises à jour, sauvegardes.</li>
+            <li><b>02 — Nous fixons le cadre.</b> Ce qui est suivi, à quelle fréquence et dans quels délais.</li>
+            <li><b>03 — Nous remettons à niveau.</b> Les points urgents sont traités en premier.</li>
+            <li><b>04 — Nous suivons dans la durée.</b> Contrôles réguliers, corrections et évolutions.</li>
+          </ol>
+        </div>
+        <aside class="contact-card" aria-label="Nous contacter">
+          <h3>Un site à confier&nbsp;?</h3>
+          <p>Envoyez-nous son adresse et dites-nous ce qui vous inquiète.</p>
+          <ul>
+            <li>Premier échange sans engagement</li>
+            <li>Proposition claire et détaillée</li>
+            <li>Un interlocuteur unique</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn--white btn--block">Nous écrire <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq alt" id="faq">
+      <div class="container faq__grid">
+        <header>
+          <h2 class="title title--md"><span>Questions</span> Fréquentes</h2>
+          <p class="lead">Une autre question&nbsp;? <a href="index.html#contact" class="link">Écrivez-nous</a>.</p>
+        </header>
+        <div class="faq__list">
+          <details class="faq__item"><summary>Pouvez-vous reprendre un site que vous n'avez pas créé&nbsp;?</summary><p>Oui, dans la plupart des cas. Nous faisons d'abord un état des lieux pour vous dire ce qui peut être repris et ce qui doit être corrigé.</p></details>
+          <details class="faq__item"><summary>Qui est propriétaire du site et du nom de domaine&nbsp;?</summary><p>Vous. Votre site et vos contenus vous appartiennent, et nous conseillons de garder le nom de domaine à votre nom.</p></details>
+          <details class="faq__item"><summary>Que se passe-t-il en cas de panne&nbsp;?</summary><p>Vous nous contactez directement. Les délais et les horaires d'intervention sont écrits dans votre contrat de suivi.</p></details>
+          <details class="faq__item"><summary>La maintenance est-elle obligatoire après la création d'un site&nbsp;?</summary><p>Non. Vous pouvez choisir un suivi régulier, des interventions à la demande, ou gérer le site vous-même.</p></details>
+          <details class="faq__item"><summary>Combien coûte la maintenance d'un site internet&nbsp;?</summary><p>Le prix dépend du type de site, de la fréquence des contrôles et des délais souhaités. Vous recevez une proposition détaillée avant de vous engager.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="footer__brand"><img src="assets/logo-mark-blanc-vert-sm.png" alt="" width="64" height="35" /><span class="wordmark">wimbel</span></div>
+        <p>Sites web, automatisation des process et infrastructure IA privée pour les entreprises.</p>
+      </div>
+      <div>
+        <h3>Expertises</h3>
+        <a href="creation-site-web.html">Création de sites web</a>
+        <a href="automatisation.html">Automatisation</a>
+        <a href="ia-privee.html">Infrastructure IA privée</a>
+        <a href="maintenance-site-web.html">Hébergement &amp; maintenance</a>
+      </div>
+      <div>
+        <h3>Entreprise</h3>
+        <a href="index.html#qui-sommes-nous">Qui sommes-nous</a>
+        <a href="index.html#approche">Notre méthode</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="index.html#contact">Démarrer un projet</a>
+        <a href="mailto:wimbel.contact@gmail.com">wimbel.contact@gmail.com</a>
+        <span>France</span>
+      </div>
+      <div>
+        <h3>Informations légales</h3>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Politique de confidentialité</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year">2026</span> Wimbel. Tous droits réservés.</span>
+      <a href="#top">Haut de page ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js?v=10" defer></script>
+</body>
+</html>

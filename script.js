@@ -127,8 +127,8 @@
       if (!visible || !allowVideo()) { if (!v.paused) v.pause(); } else if (v.paused) playVideo(v);
     });
   };
-  if (films && "IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => { filmsInView = e.isIntersecting; syncFilms(); }, { rootMargin: "200px" }).observe(films);
+  if (filmVideos.length && "IntersectionObserver" in window) {
+    if (films) new IntersectionObserver(([e]) => { filmsInView = e.isIntersecting; syncFilms(); }, { rootMargin: "200px" }).observe(films);
     filmVideos.forEach((v, i) => {
       new IntersectionObserver(([e]) => { filmSeen[e.isIntersecting ? "add" : "delete"](i); syncFilms(); }, { rootMargin: "100px" }).observe(v.parentElement);
     });
@@ -445,4 +445,61 @@
     requestAnimationFrame(() => toast.classList.add("show"));
     setTimeout(() => toast.remove(), 5000);
   }
+})();
+
+/* Page automatisation : estimation du temps passé sur une tâche */
+
+(() => {
+  const form = document.getElementById("estimForm");
+  if (!form) return;
+  const $ = (id) => document.getElementById(id);
+  const nf = new Intl.NumberFormat("fr-FR");
+  const duration = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? " " + String(m % 60).padStart(2, "0") : ""}`);
+  const update = () => {
+    const min = +$("estimMin").value, freq = +$("estimFreq").value, pers = +$("estimPers").value;
+    const hours = (min * freq * pers * 45) / 60;
+    const days = Math.max(1, Math.round(hours / 7));
+    $("estimMinOut").textContent = duration(min);
+    $("estimFreqOut").textContent = `${freq} fois par semaine`;
+    $("estimPersOut").textContent = `${pers} personne${pers > 1 ? "s" : ""}`;
+    $("estimHours").textContent = `${nf.format(Math.round(hours))} h`;
+    $("estimDays").textContent = `${nf.format(days)} journée${days > 1 ? "s" : ""}`;
+  };
+  form.addEventListener("input", update);
+  form.addEventListener("submit", (e) => e.preventDefault());
+  update();
+})();
+
+/* Page IA privée : démonstration avec des réponses préparées */
+
+(() => {
+  const list = document.getElementById("demoList");
+  if (!list) return;
+  const buttons = [...list.querySelectorAll("button")];
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    buttons.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    document.getElementById("demoQ").textContent = b.textContent;
+    document.getElementById("demoA").textContent = b.dataset.answer;
+    document.getElementById("demoSrc").textContent = b.dataset.source;
+  }));
+})();
+
+/* Page maintenance : autodiagnostic (rien n'est enregistré) */
+
+(() => {
+  const form = document.getElementById("checkForm");
+  if (!form) return;
+  const boxes = [...form.querySelectorAll("input")];
+  const update = () => {
+    const n = boxes.filter((b) => b.checked).length;
+    document.getElementById("checkScore").textContent = `${n} / ${boxes.length}`;
+    document.getElementById("checkText").textContent =
+      n === 0 ? "Cochez les phrases qui correspondent à votre situation."
+        : n <= 2 ? "Plusieurs points essentiels restent à vérifier."
+          : n < boxes.length ? "De bonnes bases, avec quelques points à compléter."
+            : "Votre site semble bien suivi.";
+  };
+  form.addEventListener("change", update);
+  form.addEventListener("submit", (e) => e.preventDefault());
+  update(); // le navigateur peut avoir gardé des cases cochées
 })();

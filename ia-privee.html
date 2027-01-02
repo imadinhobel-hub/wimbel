@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IA privée pour entreprise : assistant sur vos documents | Wimbel</title>
+  <meta name="description" content="Un assistant IA installé sur des serveurs que vous contrôlez, qui répond à partir de vos documents et cite ses sources. Usages, démonstration et méthode." />
+  <meta name="theme-color" content="#0A1F4F" />
+  <meta property="og:title" content="IA privée pour entreprise : assistant sur vos documents | Wimbel" />
+  <meta property="og:description" content="Un assistant IA installé sur des serveurs que vous contrôlez, qui répond à partir de vos documents et cite ses sources. Usages, démonstration et méthode." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wimbel.fr/ia-privee.html" />
+  <meta property="og:site_name" content="Wimbel" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:image" content="https://wimbel.fr/assets/partage-ia.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="IA privée pour entreprise : assistant sur vos documents, par Wimbel" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://wimbel.fr/ia-privee.html" />
+  <link rel="icon" type="image/png" href="assets/favicon-vert.png" />
+  <link rel="apple-touch-icon" href="assets/favicon-vert.png" />
+  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=18" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"IA privée","serviceType":"IA privée","description":"Un assistant IA installé sur des serveurs que vous contrôlez, qui répond à partir de vos documents et cite ses sources. Usages, démonstration et méthode.","url":"https://wimbel.fr/ia-privee.html","areaServed":"FR","provider":{"@type":"ProfessionalService","@id":"https://wimbel.fr/#entreprise","name":"Wimbel","url":"https://wimbel.fr/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://wimbel.fr/"},{"@type":"ListItem","position":2,"name":"IA privée","item":"https://wimbel.fr/ia-privee.html"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- ============ 1. BARRE DU HAUT (disparaît au scroll) ============ -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>Sites web · Automatisation · IA privée — basés en France</span>
+      <nav class="topbar__links" aria-label="Liens rapides">
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact">Nous contacter</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ============ 1. MENU BLANC (reste collé) ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="brand" aria-label="Wimbel — accueil">
+        <img src="assets/logo-mark-vert.png" alt="" width="62" height="34" />
+        <span class="wordmark">wimbel</span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul class="menu__list">
+          <li class="menu__item has-mega">
+            <button class="menu__link" type="button" aria-expanded="false" aria-controls="mega-expertises">
+              <span class="menu__label">Expertises
+                <svg class="menu__chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg>
+              </span>
+              <small>Nos 4 savoir-faire</small>
+            </button>
+            <div class="mega" id="mega-expertises">
+              <div class="mega__grid">
+                <a class="mega-card" href="creation-site-web.html">
+                  <span class="mega-card__img"><img src="assets/media/service-sites.jpg" alt="" width="400" height="250" loading="lazy" /></span>
+                  <strong>Sites web clés en main</strong>
+                  <span>Un site sur mesure pour présenter votre activité et vendre en ligne.</span>
+                  <em>En savoir plus <span aria-hidden="true">→</span></em>
+                </a>
+                <a class="mega-card" href="automatisation.html">
+                  <span class="mega-card__img"><img src="assets/media/mosaic-flux.jpg" alt="" width="400" height="250" loading="lazy" /></span>
+                  <strong>Automatisation des process</strong>
+                  <span>Vos logiciels connectés, vos contrôles et rapports produits seuls.</span>
+                  <em>En savoir plus <span aria-hidden="true">→</span></em>
+                </a>
+                <a class="mega-card" href="ia-privee.html">
+                  <span class="mega-card__img"><img src="assets/media/mosaic-ia.jpg" alt="" width="400" height="250" loading="lazy" /></span>
+                  <strong>Infrastructure IA privée</strong>
+                  <span>Votre propre IA, sur vos serveurs, connectée à vos données.</span>
+                  <em>En savoir plus <span aria-hidden="true">→</span></em>
+                </a>
+                <a class="mega-card" href="maintenance-site-web.html">
+                  <span class="mega-card__img"><img src="assets/media/mosaic-infra.jpg" alt="" width="400" height="250" loading="lazy" /></span>
+                  <strong>Hébergement &amp; maintenance</strong>
+                  <span>Sécurité, mises à jour et évolutions, dans la durée.</span>
+                  <em>En savoir plus <span aria-hidden="true">→</span></em>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="index.html#savoir-faire">
+              <span class="menu__label">Réalisations</span>
+              <small>Ce que nous livrons</small>
+            </a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="index.html#approche">
+              <span class="menu__label">Méthode</span>
+              <small>Comment nous travaillons</small>
+            </a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="index.html#qui-sommes-nous">
+              <span class="menu__label">À&nbsp;propos</span>
+              <small>Qui sommes-nous</small>
+            </a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="index.html#faq">
+              <span class="menu__label">FAQ</span>
+              <small>Questions fréquentes</small>
+            </a>
+          </li>
+        </ul>
+        <a href="index.html#contact" class="btn btn--blue menu__cta">Démarrer un projet</a>
+      </nav>
+
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="menu-backdrop" id="menuBackdrop" hidden></div>
+
+  <main id="contenu">
+
+    <!-- ============ PRÉSENTATION ============ -->
+    <section class="film service-hero" id="top">
+      <img class="film__ambient" src="assets/media/ambiance-ia.jpg" alt="" width="960" height="540" />
+      <div class="container film__inner">
+        <div class="film__text">
+          <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> <span aria-hidden="true">/</span> <span aria-current="page">IA privée</span></nav>
+          <h1 class="film__title">IA privée <span>pour entreprises</span></h1>
+          <p>Un assistant IA qui connaît vos procédures, vos contrats et vos dossiers, et qui répond à votre équipe en français courant. Il fonctionne sur des serveurs que vous contrôlez&nbsp;: vos documents ne partent pas vers une IA publique.</p>
+          <div class="service-hero__actions">
+            <a href="index.html#contact" class="btn btn--white">Parler de votre besoin <span aria-hidden="true">→</span></a>
+            <a href="#demonstration" class="btn btn--ghost">Essayer la démonstration</a>
+          </div>
+        </div>
+        <div class="film__frame" aria-hidden="true">
+          <img src="assets/media/carte-ia.jpg" alt="" width="744" height="1188" />
+          <video muted loop playsinline preload="none" tabindex="-1" data-src="assets/media/carte-ia.mp4"></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXEMPLES ============ -->
+    <section class="section" id="exemples">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="title title--md"><span>Ce qu'elle</span> Sait faire</h2>
+          <p class="lead">Une IA privée est utile partout où l'information existe déjà, mais où il faut du temps pour la retrouver.</p>
+        </header>
+        <table class="compare">
+          <thead><tr><th scope="col">Besoin</th><th scope="col">Aujourd'hui</th><th scope="col">Avec votre IA</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Procédures internes</th><td data-label="Aujourd'hui">Demander à un collègue ou fouiller les dossiers partagés.</td><td data-label="Avec votre IA">La réponse arrive en quelques phrases, avec le document d'origine.</td></tr>
+            <tr><th scope="row">Contrats</th><td data-label="Aujourd'hui">Relire des dizaines de pages pour trouver une clause.</td><td data-label="Avec votre IA">La clause est retrouvée et citée. Vous n'avez plus qu'à la vérifier.</td></tr>
+            <tr><th scope="row">Réponses aux clients</th><td data-label="Aujourd'hui">Réécrire souvent les mêmes messages.</td><td data-label="Avec votre IA">Un brouillon est préparé à partir de vos informations. Vous le relisez et l'envoyez.</td></tr>
+            <tr><th scope="row">Longs documents</th><td data-label="Aujourd'hui">Lire un dossier entier avant une réunion.</td><td data-label="Avec votre IA">Un résumé fait ressortir les points importants.</td></tr>
+            <tr><th scope="row">Nouveaux arrivants</th><td data-label="Aujourd'hui">Répondre aux mêmes questions à chaque embauche.</td><td data-label="Avec votre IA">Ils interrogent l'assistant et avancent plus vite seuls.</td></tr>
+            <tr><th scope="row">Tri de documents</th><td data-label="Aujourd'hui">Ouvrir chaque fichier pour savoir où le ranger.</td><td data-label="Avec votre IA">Les documents sont reconnus et un classement est proposé.</td></tr>
+          </tbody>
+        </table>
+        <p class="more"><strong>Et bien plus encore.</strong> Comptes rendus, traduction, recherche dans vos archives&nbsp;: chaque métier a ses propres usages. L'IA peut aussi compléter une <a class="link" href="automatisation.html">automatisation</a>. <a href="index.html#contact" class="link">Parlons de votre besoin</a></p>
+      </div>
+    </section>
+
+    <!-- ============ DÉMONSTRATION (script.js) ============ -->
+    <section class="estim" id="demonstration">
+      <div class="container estim__grid">
+        <div>
+          <h2 class="film__title">Posez-lui <span>une question</span></h2>
+          <p class="estim__lead">Choisissez une question. L'assistant répond à partir des documents de l'entreprise et indique où il a trouvé l'information.</p>
+          <ul class="demo__list" id="demoList">
+            <li><button type="button" aria-pressed="true" data-answer="Deux jours par semaine. Ils sont à poser avec votre responsable avant le jeudi précédent." data-source="Charte de télétravail, page&nbsp;3">Combien de jours de télétravail par semaine&nbsp;?</button></li>
+            <li><button type="button" aria-pressed="false" data-answer="Enregistrez le retour, vérifiez l'état du produit, puis choisissez entre échange et remboursement. Le client est prévenu sous 48 heures." data-source="Procédure service client, page&nbsp;5">Comment traiter un retour produit&nbsp;?</button></li>
+            <li><button type="button" aria-pressed="false" data-answer="Trois mois avant la date anniversaire, par lettre recommandée." data-source="Contrat Durand, article 9">Quel est le préavis du contrat Durand&nbsp;?</button></li>
+            <li><button type="button" aria-pressed="false" data-answer="Je n'ai pas trouvé cette information dans vos documents." data-source="Aucun document correspondant">Quel sera notre budget publicité l'an prochain&nbsp;?</button></li>
+          </ul>
+        </div>
+        <div>
+          <div class="demo__chat" aria-live="polite">
+            <p class="demo__q" id="demoQ">Combien de jours de télétravail par semaine&nbsp;?</p>
+            <div class="demo__a"><p id="demoA">Deux jours par semaine. Ils sont à poser avec votre responsable avant le jeudi précédent.</p><p class="demo__src">Source&nbsp;: <b id="demoSrc">Charte de télétravail, page&nbsp;3</b></p></div>
+          </div>
+          <p class="demo__note">Démonstration avec des documents fictifs et des réponses préparées.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="inclus">
+      <div class="container about__grid">
+        <div class="prose">
+          <h2 class="title title--md"><span>Vous gardez</span> Le&nbsp;contrôle</h2>
+          <p class="about__intro">Vos modèles, vos serveurs, vos données.</p>
+          <p>Nous utilisons des modèles open source, installés dans vos locaux ou dans un cloud privé. Vous savez où sont vos informations et qui peut les consulter.</p>
+          <p>Une IA peut se tromper. C'est pourquoi l'assistant indique ses sources&nbsp;: votre équipe peut vérifier avant de décider.</p>
+        </div>
+        <dl class="skills">
+          <div><dt>Accès par service</dt><dd>Chacun voit uniquement les documents auxquels il a droit.</dd></div>
+          <div><dt>Sources citées</dt><dd>Chaque réponse renvoie au document utilisé.</dd></div>
+          <div><dt>Journal d'activité</dt><dd>Vous savez qui a utilisé l'outil et quand.</dd></div>
+          <div><dt>Coûts prévisibles</dt><dd>Le budget dépend de l'installation choisie, pas du nombre de questions posées.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ DÉROULEMENT ============ -->
+    <section class="section" id="deroulement">
+      <div class="container approche__grid">
+        <div class="prose">
+          <h2 class="title title--md"><span>Comment ça</span> Se&nbsp;passe</h2>
+          <p>Nous commençons par un seul usage et un nombre limité de documents. Vous jugez l'utilité avant d'aller plus loin.</p>
+          <ol class="steps">
+            <li><b>01 — Nous choisissons un usage.</b> Une équipe, un besoin, des documents précis.</li>
+            <li><b>02 — Nous dimensionnons.</b> Le modèle, les serveurs et le budget adaptés à vos besoins.</li>
+            <li><b>03 — Nous testons.</b> Votre équipe pose ses vraies questions et nous corrigeons les réponses.</li>
+            <li><b>04 — Nous ouvrons l'accès.</b> Droits par service, prise en main et suivi.</li>
+          </ol>
+        </div>
+        <aside class="contact-card" aria-label="Nous contacter">
+          <h3>Une idée d'usage&nbsp;?</h3>
+          <p>Dites-nous quelles informations votre équipe cherche le plus souvent.</p>
+          <ul>
+            <li>Premier échange sans engagement</li>
+            <li>Proposition claire et détaillée</li>
+            <li>Un interlocuteur unique</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn--white btn--block">Nous écrire <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq alt" id="faq">
+      <div class="container faq__grid">
+        <header>
+          <h2 class="title title--md"><span>Questions</span> Fréquentes</h2>
+          <p class="lead">Une autre question&nbsp;? <a href="index.html#contact" class="link">Écrivez-nous</a>.</p>
+        </header>
+        <div class="faq__list">
+          <details class="faq__item"><summary>Quelle différence avec ChatGPT&nbsp;?</summary><p>Un service comme ChatGPT fonctionne sur les serveurs de son éditeur. Une IA privée est installée sur des serveurs que vous contrôlez et s'appuie sur vos propres documents.</p></details>
+          <details class="faq__item"><summary>Faut-il déjà avoir des serveurs&nbsp;?</summary><p>Non. Nous comparons avec vous une installation dans vos locaux et un cloud privé, selon vos usages, votre budget et vos exigences de confidentialité.</p></details>
+          <details class="faq__item"><summary>L'IA peut-elle se tromper&nbsp;?</summary><p>Oui, comme toute IA. Nous réduisons ce risque en la limitant à vos documents et en affichant ses sources. Les décisions importantes doivent rester vérifiées par une personne.</p></details>
+          <details class="faq__item"><summary>Est-ce compatible avec le RGPD&nbsp;?</summary><p>Garder les données sur des serveurs que vous contrôlez aide beaucoup, mais ne suffit pas. Il faut aussi décider qui accède à quoi et combien de temps les données sont gardées. Nous en tenons compte dès la conception.</p></details>
+          <details class="faq__item"><summary>Combien coûte une IA privée&nbsp;?</summary><p>Le prix dépend du nombre d'utilisateurs, du volume de documents et de l'hébergement choisi. Vous recevez une proposition détaillée avant le démarrage.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="footer__brand"><img src="assets/logo-mark-blanc-vert-sm.png" alt="" width="64" height="35" /><span class="wordmark">wimbel</span></div>
+        <p>Sites web, automatisation des process et infrastructure IA privée pour les entreprises.</p>
+      </div>
+      <div>
+        <h3>Expertises</h3>
+        <a href="creation-site-web.html">Création de sites web</a>
+        <a href="automatisation.html">Automatisation</a>
+        <a href="ia-privee.html">Infrastructure IA privée</a>
+        <a href="maintenance-site-web.html">Hébergement &amp; maintenance</a>
+      </div>
+      <div>
+        <h3>Entreprise</h3>
+        <a href="index.html#qui-sommes-nous">Qui sommes-nous</a>
+        <a href="index.html#approche">Notre méthode</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="index.html#contact">Démarrer un projet</a>
+        <a href="mailto:wimbel.contact@gmail.com">wimbel.contact@gmail.com</a>
+        <span>France</span>
+      </div>
+      <div>
+        <h3>Informations légales</h3>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Politique de confidentialité</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year">2026</span> Wimbel. Tous droits réservés.</span>
+      <a href="#top">Haut de page ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js?v=10" defer></script>
+</body>
+</html>
